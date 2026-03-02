@@ -1,0 +1,505 @@
+:root {
+    /* Farver */
+    --color-wine: #5b1f2a;
+    --color-rose-light: #f6dfe3;
+    --color-rose: #D0AAAA;
+  
+    /* Fonte */
+    --font-heading: 'Libre Baskerville', serif;
+    --font-body: 'Inter', sans-serif;
+  
+    /* Font weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semi-bold: 600;
+    --font-weight-bold: 700;
+
+  }
+
+  body {
+    background-color: var(--color-rose-light);
+    padding-top: 5.5rem;
+  }
+  
+ /* ===== Main nav look ===== */
+
+  .main-nav {
+    background: var(--color-rose-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Undgå “ekstra lag”/højde */
+  .main-nav .navbar-brand {
+    align-items: center;
+  }
+  
+  .main-nav .navbar-menu {
+    background: transparent;
+  }
+  
+  .main-nav .navbar-item {
+    color: var(--color-wine);
+    font-weight: 500;
+  }
+  
+  .main-nav .navbar-item:hover {
+    background: transparent;
+    font-weight: 600;
+  }
+  
+  
+  /* ===== Breakpoint: 768px ===== */
+  
+  /* >=768px: vandret menu altid synlig, burger skjult */
+  @media (min-width: 768px) {
+    .main-nav .navbar-burger {
+      display: none !important;
+    }
+  
+    /* Bulma skjuler menuen under 1024 — vi overstyrer det her */
+    .main-nav .navbar-menu {
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 0;
+      box-shadow: none;
+    }
+  
+    .main-nav .navbar-start {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5rem;
+      margin: 0;
+    }
+  }
+  
+  /* <768px: burger vises, menu skjult indtil klik */
+  @media (max-width: 767px) {
+    .main-nav .navbar-burger {
+      display: block !important;
+      color: var(--color-wine);
+    }
+  
+    .main-nav .navbar-menu {
+      display: none !important;
+      padding: 1.5rem;
+      box-shadow: none;
+    }
+  
+    .main-nav .navbar-menu.is-active {
+      display: block !important;
+    }
+  
+    .main-nav .navbar-start {
+      display: flex;
+      flex-direction: column;
+      align-items: end;
+      gap: 0.75rem;
+    }
+  }
+
+
+  /* ===== Dashboard Section ===== */
+
+  .dashboard-section {
+    background: var(--color-wine);
+    padding: 8rem 2rem;
+  }
+  
+  .dashboard-section .title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--color-rose-light);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+  }
+  
+  .dashboard-section .subtitle {
+    font-size: 1.4rem;
+    color: var(--color-rose-light);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+    font-weight: var(--font-weight-semi-bold);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 650px;
+  }
+
+  @media (max-width: 767px) {
+    .dashboard-section {
+      margin-top: 1rem;
+    }
+  }
+
+ @media (min-width: 768px) {
+    .dashboard-section {
+      margin-top: 4rem;
+    }
+  }
+  
+
+
+  /*  ===== About me ===== */
+
+  .about-section{
+    padding: 0;
+  }
+
+  .about-card {
+    background-color: var(--color-wine);
+    color: var(--color-rose-light);
+    padding: 2rem;
+    margin-top: 120px;
+    width: 75%;
+  }
+
+  .about-container{
+    position: relative; /* anker til absolut billede på desktop */
+  }
+  
+  .about-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: 0.05em;
+    
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    margin: 6rem 0;
+  }
+  
+  .about-content {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    margin: 6rem 0;
+  }
+
+  /* Desktop: billede overlapper til højre */
+  .about-image{
+    position: absolute;
+    top: 50%;
+    right: -200px;
+    transform: translateY(-50%);
+  }
+  
+  .about-image img{
+    width: 350px;
+    height: auto;
+    border-radius: var(--border-radius, 24px);
+    display: block;
+  }
+
+
+  /* ===== <= 991px: stack titel + tekst + billede ===== */
+@media (max-width: 991px) {
+  .about-card {
+    width: 100%;
+    margin-top: 6rem;
+  }
+
+  /* Override Bulma columns layout så alt stacker */
+  .about-columns {
+    display: block !important;
+  }
+
+  .about-columns .column {
+    width: 100%;
+    padding: 0;
+  }
+
+  .about-title {
+    writing-mode: initial;
+    transform: none;
+    margin: 1.5rem 0 1.8rem;
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .about-content {
+    margin: 0;
+    padding-right: 3rem;
+        padding-left: 3rem;
+  }
+
+  .about-image {
+    position: static;
+    transform: none;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-image img {
+    width: min(320px, 90%);
+  }
+}
+
+/* ===== <= 767px: endnu mindre titel ===== */
+@media (max-width: 767px) {
+  .about-title {
+    font-size: 2.2rem;
+  }
+}
+  
+@media (min-width: 992px) and (max-width: 1200px) {
+  
+    .about-image img {
+      width: 320px;
+    }
+
+    .about-image {
+      right: -250px;
+    }
+  }
+
+
+
+  /*  ===== Competences ===== */
+  
+  .competences-section {
+    padding: 6rem 0;
+    overflow-x: hidden;
+  }  
+  
+    .competences-card {
+        position: relative;
+        background-color: var(--color-rose);
+        color: var(--color-wine);
+        border-radius: var(--border-radius, 24px);
+        padding: 3.5rem 1.5rem 1.5rem;
+        margin-top: 5.5rem;
+        
+    }
+
+    .competences-title {
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-bold);
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: 0.05em;
+        color: var(--color-wine);
+        margin-top: 4rem;
+
+    }
+
+
+    .competences-card-title {
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-semi-bold);
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .competences-list {
+        list-style: disc;
+        line-height: 2.5rem;
+        padding-left: 1.8rem;
+        margin: 0;
+        font-family: var(--font-body);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .competences-icon {
+        width: 9rem;
+        height: 9rem;
+        background-color: var(--color-wine);
+        border-radius: 50%;
+    
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+
+        top: -5rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .competences-icon i {
+        color: var(--color-rose-light);
+        font-size: 3.5rem;
+    }
+   
+
+/*  ===== Projects ===== */
+
+.projects-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: 0.05em;
+    color: var(--color-wine);
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.projects-card-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-description-card{
+    background-color: var(--color-rose);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-wine);
+    border-radius: var(--border-radius, 24px);
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+.project-description-list {
+    list-style: disc;
+    line-height: 2.2rem;
+    padding-left: 1.8rem;
+    margin: 0;
+}
+
+/* Base (mobile først) */
+.projects-mockups {
+    display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin: 2rem auto 0; /* top + auto centrerer */
+  position: relative;
+  width: 250px;
+} 
+  
+  .projects-phone {
+    display: block;
+  }
+  
+  /* Tablet: 769px–1023px (Bulma tablet) */
+@media (min-width: 769px) and (max-width: 1023px) {
+    .projects-mockups {
+      display: flex; 
+        flex-direction: row;
+        justify-content: center;
+    }
+  
+    .projects-phone--front,
+    .projects-phone--back {
+        width: 220px;
+        position: static;
+        transform: none;
+    }
+  }
+  
+  /* Desktop: >= 1024px (Bulma desktop) */
+  @media (min-width: 1024px) {
+    .projects-mockups {
+      display: block;
+      min-height: 520px;
+      margin-top: 150px;
+      position: relative;
+      margin-left: 4rem;
+      width: 60%;
+    }
+  
+    .projects-phone--front {
+      position: relative;
+      top: 50px;
+      z-index: 2;
+      width: clamp(220px, 20vw, 320px);
+      margin-inline: auto;
+    }
+  
+    .projects-phone--back {
+      position: absolute;
+      top: 200px;
+      left: 80%;
+      transform: translateX(20%);
+      z-index: 1;
+      width: clamp(180px, 16vw, 260px);
+    }
+  }
+
+  /* ===== Contact ===== */
+
+  .contact-section{
+    padding: clamp(4rem, 8vw, 8rem) 0;
+  }
+  
+  .contact-card {
+    background-color: var(--color-wine);
+    color: var(--color-rose-light);
+    border-radius: var(--border-radius, 24px);
+    padding: 5rem 3.5rem;
+    margin-top: 5rem;
+    text-align: center;
+  }
+
+  .contact-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-subtitle {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-text {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semi-bold);
+    font-size: 1.3rem;
+
+    overflow-wrap: anywhere;   
+    word-break: break-word;
+    min-width: 0;  
+
+  }
+
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5rem;
+  }
+
+  .contact-icon{
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background-color: var(--color-rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 4rem;            
+  }
+
+.contact-icon i {
+    color: var(--color-wine);
+    font-size: 2.2rem;
+}
+
+.contact-list {
+    width: fit-content;       
+    margin: 3rem auto 0;       
+  }
+
+  @media (max-width: 767px) {
+    .contact-item {
+      flex-direction: column;   /* ← stack lodret */
+      align-items: center;      /* centrer indhold */
+      justify-content: center;
+      gap: 1rem;                /* mindre afstand */
+      text-align: center;
+    }
+  
+    .contact-list {
+      width: 100%;              /* fjern fit-content effekt */
+    }
+  }
